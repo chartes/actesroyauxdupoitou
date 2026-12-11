@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Page de titre des Actes royaux du Poitou (route /api/dts/cover) : feuille autonome (2026-10-20 : le modèle commun page-de-titre.xsl n'est plus importé, ses règles sont ici).
+<!-- Page de titre des Actes royaux du Poitou (route /api/dts/cover), feuille autonome.
      Écart : premier type d’éditeur seulement ; tous les respStmt ; date entière (« 2011-2015 »). -->
 <xsl:transform version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns="http://www.w3.org/1999/xhtml"
@@ -55,8 +55,7 @@
         <xsl:with-param name="label" select="$th-label-editeurs"/>
         <xsl:with-param name="noms" select="$th-editeurs"/>
       </xsl:call-template>
-      <!-- 2026-11-04 : « Édition électronique par … » retiré (Maxime) : le pied de page le dit déjà
-           (« Édition électronique de Vincent Jolivet, Joana Casenave, Laura Gilli et Mathilde Henriquet »). -->
+      <!-- Pas de ligne « Édition électronique par … » : le pied de page la donne déjà. -->
       <xsl:if test="$th-date != ''">
         <span class="date"><xsl:value-of select="$th-date"/></span>
       </xsl:if>

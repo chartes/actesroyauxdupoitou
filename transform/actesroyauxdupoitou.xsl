@@ -46,9 +46,8 @@
     <span class="x"><xsl:apply-templates/></span>
   </xsl:template>
 
-  <!-- 2026-11-06 (réunion avec Philippe) : notes numérotées par texte, à la position, sans compter les note type="a"
-       (le tome 1 est numéroté de 1 à n dans le TEI, @n) ; note type="a" (« Mot omis », « Sic. », tome 6) en apparat
-       critique : leur lettre, par texte, est dans le TEI (@n). -->
+  <!-- Notes numérotées par texte, à la position, sans compter les note type="a" ; celles-ci (« Mot omis », « Sic. »)
+       vont en apparat critique, avec leur lettre (@n du TEI). -->
   <xsl:template name="note-n">
     <xsl:choose>
       <xsl:when test="@n"><xsl:value-of select="@n"/></xsl:when>
