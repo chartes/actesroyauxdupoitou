@@ -63,6 +63,7 @@
     <xsl:param name="cont" select="*"/>
     <xsl:param name="pb" select="$cont//tei:pb[@n][not(@ed)]"/>
     <xsl:variable name="apparat" select="$cont//tei:note[@type = 'a']"/>
+    <xsl:variable name="depart" select="($cont//tei:milestone[@unit = 'page'][@type = 'depart'])[1]"/>
     <xsl:variable name="notes">
       <xsl:if test="$apparat">
         <p class="apparatus">
@@ -79,15 +80,23 @@
         </p>
       </xsl:if>
       <xsl:choose>
-        <xsl:when test="$pb">
-          <xsl:variable name="avant" select="key('note-pb', '')[not(@type = 'a')]"/>
+        <xsl:when test="$pb or $depart">
+          <xsl:variable name="avant" select="($cont//tei:note except key('note-pb', $pb/generate-id()))[not(@type = 'a')]"/>
           <xsl:if test="$avant">
             <div class="page">
+              <xsl:if test="$depart">
+                <div class="b note-page">
+                  <a href="#{$depart/@unit}{$depart/@n}">
+                    <xsl:text>p. </xsl:text>
+                    <xsl:value-of select="$depart/@n"/>
+                  </a>
+                </div>
+              </xsl:if>
               <xsl:for-each select="$avant"><xsl:call-template name="note"/></xsl:for-each>
             </div>
           </xsl:if>
           <xsl:for-each select="$pb">
-            <xsl:variable name="page" select="key('note-pb', generate-id())[not(@type = 'a')]"/>
+            <xsl:variable name="page" select="(key('note-pb', generate-id()) intersect $cont//tei:note)[not(@type = 'a')]"/>
             <xsl:if test="$page">
               <div class="page">
                 <div class="b note-page"><xsl:call-template name="a"/></div>
